@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795778843531,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795778843531,
+      "tag": "0002_veripeers_core_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795779674308,
+      "tag": "0003_clinics_and_outcome_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795780803115,
+      "tag": "0004_vouches_and_trust_shield_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795885352662,
+      "tag": "0005_simple_ux_dms_problem_rooms",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795888299914,
+      "tag": "0006_professional_safety_anti_spam",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795889402730,
+      "tag": "0007_safety_v2_and_partners_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1795900842323,
+      "tag": "0008_account_deletion_and_ethics_pass",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795959218699,
+      "tag": "0009_community_partner_onboarding",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795972482479,
+      "tag": "0010_admin_role_and_suspension_restore",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796405218285,
+      "tag": "0011_community_magnet_federation_layer",
+      "breakpoints": true
+    }
+  ]
+}
