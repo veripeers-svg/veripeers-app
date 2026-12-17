@@ -1,0 +1,14 @@
+-- 0010 — Admin role + suspension restore (admin edit).
+--
+-- Two things:
+--   1. The Admin account type needs NO column change: users.role is plain
+--      TEXT, so the new "Admin" value is enabled by the TypeScript enum
+--      in server/src/schema.ts alone. Admin accounts have NO row in
+--      profiles (no VPID of their own), which is exactly why they never
+--      appear in the directory, matching, leaderboard or communities —
+--      every one of those lists is built from profiles.
+--   2. profiles.status_before_suspension remembers the verification
+--      status a member had at the moment they were suspended (by Strike 3
+--      or by an admin), so an admin Reinstate can restore it exactly
+--      instead of guessing. NULL for members never suspended.
+ALTER TABLE profiles ADD COLUMN status_before_suspension TEXT;
