@@ -1,0 +1,350 @@
+/* ============================================================================
+   VeriPeers design system — premium white-first, deep navy, restrained gold.
+   ----------------------------------------------------------------------------
+   Production polish pass (Stripe / Linear grade): one disciplined palette,
+   one button system, one type scale, borders first and shadows second.
+
+   Brand rules (from the founder): white is the primary surface, deep navy is
+   the primary colour, gold/amber (--accent-2) is used ONLY for verification
+   ticks, the Help Score and active-state accents. NEVER green as a primary
+   background/colour — success states use the muted sage tokens (--ok*) at
+   small sizes only (pills, outcome banners), never as a surface.
+
+   Token map (use these, never raw hex, in components):
+     --bg / --surface     page + card surfaces
+     --surface-2          quiet inset panel tint (stat boxes, sub-panels)
+     --text / --dim       body text / secondary text (contrast-checked on
+                          white: --dim #54677f ≈ 5.9:1, --text ≈ 14:1)
+     --navy / --navy-soft primary brand colour + its tint
+     --accent-2           gold — verified ticks & Help Score ONLY
+     --gold-deep          gold text on white (contrast-safe)
+     --warn-bg            soft gold tint — "in progress / requested" pills
+     --ok / --ok-bg       muted sage — resolved / completed states only
+     --bad / --bad-bg     muted clay — declined / error states only
+     --border             hairlines
+     --radius             16px card radius
+     --shadow-card/-lift  soft card shadow / hover-lift shadow
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 38px;
+  --text-4xl: 38px;
+  --text-4xl--line-height: 44px;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #edf1f6;
+  --surface: #ffffff;
+  --surface-2: #f4f7fa; /* quiet inset panel */
+  --text: #16283f;
+  --dim: #54677f;
+  --border: #d9e1ec;
+  --border-strong: #c3d0df;
+  --accent: #0b2340; /* deep navy — primary */
+  --accent-2: #b9975b; /* gold — verification marks & Help Score only */
+  --gold-deep: #7a5f27; /* gold text on white (contrast-safe) */
+  --warn-bg: #f6efdc; /* soft gold tint — in-progress / requested */
+  --ok: #2f5d40; /* muted sage — resolved / completed (small elements only) */
+  --ok-bg: #e9f1ea;
+  --ok-ring: #c2d8c6;
+  --bad: #8a3b32; /* muted clay — declined / error (small elements only) */
+  --bad-bg: #f8edeb;
+  --bad-ring: #e3c4bf;
+  --navy: #0b2340;
+  --navy-2: #123058; /* hero gradient mid-stop / primary-button hover */
+  --navy-3: #060f1f; /* hero gradient deep stop */
+  --navy-soft: #e8eef6;
+  --navy-soft-2: #dbe5f1; /* soft-button hover */
+  --radius: 16px;
+  --shadow-card: 0 1px 2px rgb(11 35 64 / 0.04), 0 2px 10px -4px rgb(11 35 64 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 35 64 / 0.05), 0 12px 28px -12px rgb(11 35 64 / 0.20);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* The product is a light, white-first corporate app by brand requirement,
+   so it stays light regardless of the device colour scheme. */
+
+@layer base {
+  /* Mobile overflow guard: the page itself must never scroll sideways.
+     `clip` (not `hidden`) is used so the sticky header keeps working —
+     clip does not create a scroll container. Wide content belongs in its
+     own contained strip or wraps; it never widens the page. */
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  svg, img, video, canvas {
+    max-width: 100%;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  button {
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  }
+  /* Visible focus ring everywhere — keyboard users must always see where
+     they are. Gold ring reads on both white and navy surfaces. */
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ============================================================================
+   Component system — the ONLY button styles in the product. One primary
+   (navy), one soft (navy tint), one ghost (quiet), one danger (muted clay).
+   Sizes: default 44px tall (touch-safe), .btn-sm 40px for dense rows.
+   Defined unlayered so they win over stray one-off utilities in markup.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem; /* 44px */
+  padding: 0.5rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.btn-sm {
+  min-height: 2.5rem; /* 40px */
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(11 35 64 / 0.20);
+}
+.btn-primary:hover { background: var(--navy-2); }
+.btn-primary:active { background: var(--navy-3); }
+.btn-primary:disabled { opacity: 0.55; cursor: default; }
+.btn-soft {
+  background: var(--navy-soft);
+  color: var(--navy);
+}
+.btn-soft:hover { background: var(--navy-soft-2); }
+.btn-soft:disabled { opacity: 0.55; cursor: default; }
+.btn-ghost {
+  background: transparent;
+  color: var(--dim);
+  font-weight: 600;
+}
+.btn-ghost:hover {
+  background: var(--navy-soft);
+  color: var(--navy);
+}
+.btn-danger {
+  background: var(--bad-bg);
+  color: var(--bad);
+  box-shadow: inset 0 0 0 1px var(--bad-ring);
+}
+.btn-danger:hover { background: #f2dbd7; }
+.btn-danger:disabled { opacity: 0.55; cursor: default; }
+.btn-outline {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.btn-outline:hover { background: var(--surface-2); }
+.btn-outline:disabled { opacity: 0.55; cursor: default; }
+/* Compact variant for the slim header's account action (40px). */
+.btn-compact {
+  min-height: 2.5rem;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+}
+
+/* Mobile nav strip: the nav scrolls inside its own contained row on small
+   screens (the page itself never scrolls sideways), and wraps normally
+   from sm up. Scrollbar hidden — the strip is a swipe/scroll surface. */
+.vp-nav-scroll {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.vp-nav-scroll::-webkit-scrollbar { display: none; }
+
+/* Page kicker — the small gold-deep eyebrow above every page title. Used
+   ONLY as part of the page-header pattern (PageHead), never decoratively
+   above in-page sections. */
+.kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Tabular numbers — stats, prices, scores, dates in tables. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Cards: hairline border first, whisper shadow second, 1px lift ------ */
+.vp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.vp-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Static panel — same framing as a card, no hover behaviour. For forms,
+   receipts and read-only sections. */
+.vp-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* Receipt / data table: quiet header, hairline rows, row hover. */
+.vp-table tbody tr {
+  transition: background-color 150ms ease;
+}
+.vp-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+/* --- Hero: layered navy gradient + subtle dot pattern -------------------- */
+.vp-hero {
+  background:
+    radial-gradient(ellipse 60% 90% at 85% -10%, rgb(185 151 91 / 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 70% at -10% 110%, rgb(38 84 150 / 0.35), transparent 60%),
+    linear-gradient(135deg, var(--navy-2) 0%, var(--navy) 45%, var(--navy-3) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.vp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+/* Floating VPID card in the hero — slow, calm float (disabled for
+   reduced-motion users below). */
+@keyframes vp-float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-9px) rotate(-0.4deg); }
+}
+.vp-float { animation: vp-float 7s ease-in-out infinite; }
+
+/* --- VPID card 3D flip ----------------------------------------------------
+   Click (or keyboard Enter/Space on the card button) toggles .is-flipped.
+   Front = identity; back = verification receipt summary incl. the explicit
+   NOT-checked list. Both faces are the same premium white card; the back
+   carries navy foil-style rules. */
+.vp-flip { perspective: 1200px; }
+.vp-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.vp-flip.is-flipped .vp-flip-inner { transform: rotateY(180deg); }
+.vp-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.vp-flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  overflow-y: auto;
+}
+
+/* --- Skeleton loading shimmer -------------------------------------------- */
+@keyframes vp-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.vp-skeleton {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #e6ecf3 25%, #f4f7fb 50%, #e6ecf3 75%);
+  background-size: 800px 100%;
+  animation: vp-shimmer 1.4s linear infinite;
+}
+
+/* --- Toast confirmations --------------------------------------------------- */
+@keyframes vp-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.vp-toast { animation: vp-toast-in 220ms ease both; }
+
+/* --- Progress tracker (problem → response → intro → outcome) -------------- */
+.vp-step-dot {
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+/* Reduced motion: no float, no shimmer, no flip animation (the flip still
+   works, instantly), no hover lift, no transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .vp-float, .vp-skeleton, .vp-toast { animation: none; }
+  .vp-flip-inner, .vp-card, .btn, button, .vp-table tbody tr { transition: none; }
+  .vp-card:hover { transform: none; }
+}
+
+/* --- Print: the Verification Receipt prints clean -------------------------
+   Hide chrome (header, footer, nav, buttons, toasts); content prints
+   full-width, black on white, cards unbroken across pages. */
+@media print {
+  header, footer, nav, .vp-toast-stack, button, .no-print { display: none !important; }
+  body, main { background: #fff !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  section, article { box-shadow: none !important; break-inside: avoid; }
+}
+
+/* --- Standalone (deploy edition) root sizing ------------------------------
+   On the hosted platform the runtime styled .hatch-space-root; standalone
+   the app must size itself: full viewport height, no default body margin. */
+html, body { margin: 0; padding: 0; }
+.hatch-space-root { min-height: 100dvh; display: flex; flex-direction: column; }
