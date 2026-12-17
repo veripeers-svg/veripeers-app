@@ -1,0 +1,14 @@
+# VeriPeers — Render Blueprint (free tier, Docker)
+# In Render: New + -> Blueprint -> connect the GitHub repo containing this
+# folder. Render reads this file and creates the service below.
+# You will be asked to set ADMIN_PASSWORD during setup — choose a strong
+# password (8+ characters). It is stored only in Render, never in the repo.
+services:
+  - type: web
+    name: veripeers-app
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
